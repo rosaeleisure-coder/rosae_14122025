@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROSAE Theatre - Customize Your Experience</title>
+    <style>
+        /* Basic reset and utilities */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #FFF8F0;
+            min-height: 100vh;
+            color: #374151;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 1024px) {
+            .grid {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2.25rem;
+            font-weight: bold;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: #6B7280;
+            font-size: 1.125rem;
+        }
+
+        .step-title {
+            font-size: 1.875rem;
+            font-weight: bold;
+            color: #111827;
+            margin-bottom: 1.5rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .option-card {
+            border: 2px solid #E5E7EB;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .option-card:hover {
+            border-color: #F97316;
+        }
+
+        .option-card.selected {
+            border-color: #F97316;
+            background-color: #FFF7ED;
+        }
+
+        .option-image {
+            width: 100%;
+            height: 120px;
+            border-radius: 0.5rem;
+            object-fit: cover;
+            margin-bottom: 0.75rem;
+        }
+
+        .option-title {
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 0.25rem;
+        }
+
+        .option-price {
+            color: #F97316;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            background-color: #F97316;
+            color: white;
+        }
+
+        .badge-selected {
+            background-color: #F97316;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #D1D5DB;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .form-textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #D1D5DB;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            text-align: center;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: #F97316;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #EA580C;
+        }
+
+        .btn-outline {
+            background-color: white;
+            color: #374151;
+            border: 2px solid #D1D5DB;
+        }
+
+        .btn-outline:hover {
+            background-color: #F9FAFB;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 2rem;
+        }
+
+        .sidebar-card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #111827;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .bill-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .bill-label {
+            color: #6B7280;
+        }
+
+        .bill-value {
+            font-weight: 600;
+        }
+
+        .bill-total {
+            font-size: 1.125rem;
+            font-weight: bold;
+            color: #F97316;
+        }
+
+        .credits-box {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            background-color: #ECFDF5;
+            border: 1px solid #D1FAE5;
+            border-radius: 0.5rem;
+        }
+
+        .credits-title {
+            font-size: 0.75rem;
+            color: #065F46;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .credits-amount {
+            color: #059669;
+            font-weight: bold;
+            font-size: 1.125rem;
+        }
+
+        .loading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        .spinner {
+            width: 4rem;
+            height: 4rem;
+            border: 4px solid #FED7AA;
+            border-top: 4px solid #F97316;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error-card {
+            max-width: 28rem;
+            margin: 0 auto;
+        }
+
+        .error-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+
+        .error-message {
+            color: #6B7280;
+        }
+
+        .success-card {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .success-icon {
+            width: 4rem;
+            height: 4rem;
+            color: #059669;
+            margin: 0 auto 1rem;
+        }
+
+        .success-title {
+            font-size: 1.875rem;
+            font-weight: bold;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+
+        .success-message {
+            color: #6B7280;
+            margin-bottom: 1rem;
+        }
+
+        .success-details {
+            color: #374151;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 0.5rem;
+            margin-top: 0.25rem;
+        }
+
+        .quantity-btn {
+            width: 1.5rem;
+            height: 1.5rem;
+            border: 1px solid #D1D5DB;
+            background: white;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+        }
+
+        .quantity-display {
+            min-width: 1.5rem;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.75rem;
+        }
+
+        .remove-btn {
+            width: 1.5rem;
+            height: 1.5rem;
+            background: none;
+            border: none;
+            color: #EF4444;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Step indicators */
+        .steps {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            background-color: #F3F4F6;
+            color: #6B7280;
+        }
+
+        .step.active {
+            background-color: #F97316;
+            color: white;
+        }
+
+        .step-number {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.875rem;
+        }
+
+        /* Hide/show steps */
+        .step-1 { display: block; }
+        .step-2 { display: none; }
+        .step-3 { display: none; }
+        .step-4 { display: none; }
+        .step-5 { display: none; }
+
+        /* Add classes to show specific steps */
+        .show-step-1 .step-1 { display: block; }
+        .show-step-1 .step-2,
+        .show-step-1 .step-3,
+        .show-step-1 .step-4,
+        .show-step-1 .step-5 { display: none; }
+
+        .show-step-2 .step-2 { display: block; }
+        .show-step-2 .step-1,
+        .show-step-2 .step-3,
+        .show-step-2 .step-4,
+        .show-step-2 .step-5 { display: none; }
+
+        .show-step-3 .step-3 { display: block; }
+        .show-step-3 .step-1,
+        .show-step-3 .step-2,
+        .show-step-3 .step-4,
+        .show-step-3 .step-5 { display: none; }
+
+        .show-step-4 .step-4 { display: block; }
+        .show-step-4 .step-1,
+        .show-step-4 .step-2,
+        .show-step-4 .step-3,
+        .show-step-4 .step-5 { display: none; }
+
+        .show-step-5 .step-5 { display: block; }
+        .show-step-5 .step-1,
+        .show-step-5 .step-2,
+        .show-step-5 .step-3,
+        .show-step-5 .step-4 { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="grid">
+            <!-- Main Content Area -->
+            <div>
+                <!-- Header -->
+                <div class="card header">
+                    <div class="card-content">
+                        <h1>ROSAE Theatre</h1>
+                        <p>Customize Your Perfect Experience</p>
+                    </div>
+                </div>
+
+                <!-- Step 1: Choose Theme -->
+                <div class="card step-1">
+                    <div class="card-content">
+                        <h2 class="step-title">Choose Your Occasion</h2>
+                        <div class="grid-3">
+                            <!-- Theme options will be dynamically inserted here -->
+                            <div class="option-card" data-theme-id="birthday">
+                                <img src="https://via.placeholder.com/200x200/FFE4B5/FF6B35?text=Birthday" alt="Birthday Theme" class="option-image">
+                                <h3 class="option-title">Birthday Celebration</h3>
+                                <div class="badge badge-selected">Selected</div>
+                            </div>
+                            <div class="option-card" data-theme-id="anniversary">
+                                <img src="https://via.placeholder.com/200x200/FFE4B5/FF6B35?text=Anniversary" alt="Anniversary Theme" class="option-image">
+                                <h3 class="option-title">Anniversary</h3>
+                            </div>
+                            <div class="option-card" data-theme-id="corporate">
+                                <img src="https://via.placeholder.com/200x200/FFE4B5/FF6B35?text=Corporate" alt="Corporate Theme" class="option-image">
+                                <h3 class="option-title">Corporate Event</h3>
+                            </div>
+                        </div>
+
+                        <!-- Special Person Name Input -->
+                        <div class="form-group" style="margin-top: 1.5rem;">
+                            <label class="form-label">Name of the special person *</label>
+                            <input type="text" class="form-input" placeholder="Enter their name" id="specialPersonName">
+                        </div>
+
+                        <div class="button-group">
+                            <button class="btn btn-primary" onclick="nextStep()">Continue →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Choose Cakes -->
+                <div class="card step-2">
+                    <div class="card-content">
+                        <h2 class="step-title">Choose Your Cakes</h2>
+
+                        <!-- Normal Cakes Section -->
+                        <div style="margin-bottom: 2rem;">
+                            <h3 style="font-size: 1.25rem; font-weight: 600; color: #1F2937; margin-bottom: 1rem;">Normal Cakes</h3>
+                            <div class="grid-3">
+                                <!-- Normal cake options -->
+                                <div class="option-card" data-cake-id="chocolate">
+                                    <div class="option-image" style="background-color: #FED7AA; display: flex; align-items: center; justify-content: center; font-size: 2rem;">🍫</div>
+                                    <h4 class="option-title">Chocolate Cake</h4>
+                                    <div class="option-price">₹500</div>
+                                    <div class="badge">Added</div>
+                                </div>
+                                <div class="option-card" data-cake-id="vanilla">
+                                    <div class="option-image" style="background-color: #FED7AA; display: flex; align-items: center; justify-content: center; font-size: 2rem;">🧁</div>
+                                    <h4 class="option-title">Vanilla Cake</h4>
+                                    <div class="option-price">₹450</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Premium Cakes Section -->
+                        <div>
+                            <h3 style="font-size: 1.25rem; font-weight: 600; color: #1F2937; margin-bottom: 1rem;">Premium Cakes</h3>
+                            <div class="grid-3">
+                                <!-- Premium cake options -->
+                                <div class="option-card" data-cake-id="red-velvet">
+                                    <div class="option-image" style="background-color: #FED7AA; display: flex; align-items: center; justify-content: center; font-size: 2rem;">🍰</div>
+                                    <h4 class="option-title">Red Velvet</h4>
+                                    <div class="option-price">₹800</div>
+                                    <div class="badge" style="background-color: #9333EA;">Premium</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="button-group">
+                            <button class="btn btn-outline" onclick="prevStep()">← Back</button>
+                            <button class="btn btn-primary" onclick="nextStep()">Continue →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Choose Decorations -->
+                <div class="card step-3">
+                    <div class="card-content">
+                        <h2 class="step-title">Choose Decorations</h2>
+                        <div class="grid-3">
+                            <!-- Decoration options -->
+                            <div class="option-card" data-decoration-id="balloons">
+                                <div class="option-image" style="background-color: #FED7AA; display: flex; align-items: center; justify-content: center; font-size: 2rem;">🎈</div>
+                                <h4 class="option-title">Balloons</h4>
+                                <div class="option-price">₹200</div>
+                                <div class="badge">Added</div>
+                            </div>
+                            <div class="option-card" data-decoration-id="lights">
+                                <div class="option-image" style="background-color: #FED7AA; display: flex; align-items: center; justify-content: center; font-size: 2rem;">✨</div>
+                                <h4 class="option-title">String Lights</h4>
+                                <div class="option-price">₹300</div>
+                            </div>
+                        </div>
+
+                        <!-- Special Requests -->
+                        <div class="form-group" style="margin-top: 1.5rem;">
+                            <label class="form-label">Special Requests (Optional)</label>
+                            <textarea class="form-textarea" rows="3" placeholder="Any special requests?" id="customRequests"></textarea>
+                        </div>
+
+                        <div class="button-group">
+                            <button class="btn btn-outline" onclick="prevStep()">← Back</button>
+                            <button class="btn btn-primary" onclick="nextStep()">Continue →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Contact Details -->
+                <div class="card step-4">
+                    <div class="card-content">
+                        <h2 class="step-title">Contact Details</h2>
+                        <div class="form-group">
+                            <label class="form-label">Your Name *</label>
+                            <input type="text" class="form-input" placeholder="Enter your name" id="customerName">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number *</label>
+                            <input type="tel" class="form-input" placeholder="Enter phone number" id="customerPhone">
+                        </div>
+
+                        <div class="button-group">
+                            <button class="btn btn-outline" onclick="prevStep()">← Back</button>
+                            <button class="btn btn-primary" onclick="submitOrder()">Submit Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5: Success -->
+                <div class="card step-5">
+                    <div class="card-content success-card">
+                        <div class="success-icon">✅</div>
+                        <h2 class="success-title">All Set! 🎉</h2>
+                        <p class="success-message">Your preferences have been saved!</p>
+                        <p class="success-details">Event Date: <strong id="eventDate">December 25, 2024</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar: Bill Summary -->
+            <div class="sidebar">
+                <div class="card sidebar-card">
+                    <div class="card-content">
+                        <h3 class="sidebar-title">
+                            🛒 Bill Summary
+                        </h3>
+
+                        <div id="billItems">
+                            <!-- Bill items will be dynamically inserted here -->
+                            <div class="bill-item">
+                                <span class="bill-label">Theme: Birthday Celebration</span>
+                                <span class="bill-value">₹500</span>
+                            </div>
+                            <div class="bill-item">
+                                <span class="bill-label">Chocolate Cake x 2</span>
+                                <span class="bill-value">₹1000</span>
+                            </div>
+                        </div>
+
+                        <hr style="margin: 1rem 0; border: none; border-top: 1px solid #E5E7EB;">
+
+                        <div class="bill-item">
+                            <span class="bill-label">Subtotal</span>
+                            <span class="bill-value">₹1500</span>
+                        </div>
+                        <div class="bill-item" style="color: #059669;">
+                            <span class="bill-label">Credits Applied</span>
+                            <span class="bill-value">-₹200</span>
+                        </div>
+                        <hr style="margin: 0.5rem 0; border: none; border-top: 1px solid #E5E7EB;">
+                        <div class="bill-item bill-total">
+                            <span>Total</span>
+                            <span>₹1300</span>
+                        </div>
+
+                        <div class="credits-box">
+                            <p class="credits-title">Available Credits</p>
+                            <p class="credits-amount">₹500</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Basic JavaScript for step navigation
+        let currentStep = 1;
+        const totalSteps = 5;
+
+        function showStep(step) {
+            // Hide all steps
+            for (let i = 1; i <= totalSteps; i++) {
+                const stepElement = document.querySelector('.step-' + i);
+                if (stepElement) {
+                    stepElement.style.display = 'none';
+                }
+            }
+
+            // Show current step
+            const currentStepElement = document.querySelector('.step-' + step);
+            if (currentStepElement) {
+                currentStepElement.style.display = 'block';
+            }
+
+            currentStep = step;
+        }
+
+        function nextStep() {
+            if (currentStep < totalSteps) {
+                showStep(currentStep + 1);
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                showStep(currentStep - 1);
+            }
+        }
+
+        function submitOrder() {
+            // Handle form submission
+            showStep(5);
+        }
+
+        // Initialize first step
+        showStep(1);
+
+        // Theme selection
+        document.querySelectorAll('.option-card[data-theme-id]').forEach(card => {
+            card.addEventListener('click', function() {
+                // Remove selected class from all theme cards
+                document.querySelectorAll('.option-card[data-theme-id]').forEach(c => {
+                    c.classList.remove('selected');
+                    const badge = c.querySelector('.badge');
+                    if (badge) badge.style.display = 'none';
+                });
+
+                // Add selected class to clicked card
+                this.classList.add('selected');
+                const badge = this.querySelector('.badge');
+                if (badge) badge.style.display = 'block';
+            });
+        });
+
+        // Cake selection
+        document.querySelectorAll('.option-card[data-cake-id]').forEach(card => {
+            card.addEventListener('click', function() {
+                const badge = this.querySelector('.badge');
+                if (badge && badge.textContent === 'Added') {
+                    // Remove selection
+                    badge.style.display = 'none';
+                    this.classList.remove('selected');
+                } else {
+                    // Add selection
+                    this.classList.add('selected');
+                    if (badge) {
+                        badge.textContent = 'Added';
+                        badge.style.display = 'block';
+                    }
+                }
+            });
+        });
+
+        // Decoration selection
+        document.querySelectorAll('.option-card[data-decoration-id]').forEach(card => {
+            card.addEventListener('click', function() {
+                const badge = this.querySelector('.badge');
+                if (badge && badge.textContent === 'Added') {
+                    // Remove selection
+                    badge.style.display = 'none';
+                    this.classList.remove('selected');
+                } else {
+                    // Add selection
+                    this.classList.add('selected');
+                    if (badge) {
+                        badge.textContent = 'Added';
+                        badge.style.display = 'block';
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
